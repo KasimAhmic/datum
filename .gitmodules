@@ -22,3 +22,7 @@
 	path = external/googletest
 	url = https://github.com/google/googletest.git
 	shallow = true
+[submodule "external/yoga"]
+	path = external/yoga
+	url = https://github.com/react/yoga
+	shallow = true
