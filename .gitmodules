@@ -26,3 +26,7 @@
 	path = external/yoga
 	url = https://github.com/react/yoga
 	shallow = true
+[submodule "external/argparse"]
+	path = external/argparse
+	url = http://github.com/p-ranav/argparse
+	shallow = true

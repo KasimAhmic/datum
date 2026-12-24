@@ -1,52 +1,86 @@
 #include "application.hpp"
 
 #include <spdlog/spdlog.h>
+#include <yoga/YGNode.h>
 
-Application::Application() : window(nullptr), renderer(nullptr) {}
+#include "sdl.hpp"
+#include "style.hpp"
+#include "views/operator_console.hpp"
 
-Application::~Application() {
-  if (this->renderer) {
-    SDL_DestroyRenderer(this->renderer);
+Application::Application()
+    : window_{make_window("Datum", 1280, 720, SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE)},
+      renderer_{make_renderer(this->window_.get())},
+      ctx_{
+          .window   = this->window_.get(),
+          .renderer = this->renderer_.get(),
+      },
+      root_{std::make_unique<Component>(this->ctx_)} {
+  if (!SDL_SetWindowMinimumSize(this->window_.get(), 800, 600)) {
+    spdlog::warn("Failed to set minimum window size: {}", SDL_GetError());
   }
 
-  if (this->window) {
-    SDL_DestroyWindow(this->window);
-  }
-}
-
-void Application::init() {
-  if (this->window = SDL_CreateWindow("Application", 1600, 900, SDL_WINDOW_HIDDEN); !this->window) {
-    throw std::runtime_error("Failed to create SDL window: " + std::string(SDL_GetError()));
-  }
-
-  if (this->renderer = SDL_CreateRenderer(this->window, nullptr); !this->renderer) {
-    throw std::runtime_error("Failed to create SDL renderer: " + std::string(SDL_GetError()));
-  }
-
-  if (!SDL_SetRenderVSync(this->renderer, 1)) {
+  if (!SDL_SetRenderVSync(this->renderer_.get(), 1)) {
     spdlog::warn("Failed to enable VSync: {}", SDL_GetError());
   }
 
-  if (!SDL_ShowWindow(this->window)) {
+  if (!SDL_ShowWindow(this->window_.get())) {
     spdlog::warn("Failed to show window: {}", SDL_GetError());
+  }
+
+  this->root_->emplace_child<OperatorConsole>()
+      .set_align_items(YGAlign::YGAlignCenter)
+      .set_gap(YGGutter::YGGutterAll, 5)
+      .set_width_percent(100)
+      .set_height_percent(100)
+      .set_padding(YGEdge::YGEdgeAll, 5);
+}
+
+Application::~Application() {
+  this->root_.reset(); // IMPORTANT: Destroy all components before destroying the renderer and window
+
+  if (this->renderer_.get()) {
+    SDL_DestroyRenderer(this->renderer_.get());
+  }
+
+  if (this->window_.get()) {
+    SDL_DestroyWindow(this->window_.get());
   }
 }
 
-void Application::update(const double delta_time) {}
+void Application::update(const double delta) {
+  int w{};
+  int h{};
+  SDL_GetWindowSize(this->window_.get(), &w, &h);
+
+  YGNodeCalculateLayout(this->root_->node(), w, h, YGDirectionLTR);
+
+  Frame frame{
+      .delta  = delta,
+      .cursor = Theme::Cursor::Default.get(),
+  };
+
+  this->root_->update(frame);
+
+  if (SDL_GetCursor() != frame.cursor) {
+    SDL_SetCursor(frame.cursor);
+  }
+}
 
 void Application::render() {
-  SDL_SetRenderDrawColor(this->renderer, 0, 0, 0, 255);
-  SDL_RenderClear(this->renderer);
+  SDL_SetRenderDrawColor(this->renderer_.get(), Spread(Theme::General::Background));
+  SDL_RenderClear(this->renderer_.get());
 
-  SDL_RenderPresent(this->renderer);
+  this->root_->render();
+
+  SDL_RenderPresent(this->renderer_.get());
 }
 
 SDL_AppResult Application::handle_event(const SDL_Event& event) {
-  switch (event.type) {
-  case SDL_EVENT_QUIT:
+  if (event.type == SDL_EVENT_QUIT) {
     return SDL_APP_SUCCESS;
-
-  default:
-    return SDL_APP_CONTINUE;
   }
+
+  this->root_->handle_event(event);
+
+  return SDL_APP_CONTINUE;
 }
