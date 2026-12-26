@@ -74,54 +74,9 @@ add_subdirectory(external/spdlog    EXCLUDE_FROM_ALL)
 add_subdirectory(external/yoga/yoga EXCLUDE_FROM_ALL)
 add_subdirectory(external/argparse  EXCLUDE_FROM_ALL)
 
-# Tooling
-
-## Icon Bundler 
-
-add_executable(icobun build_src/icobun.cpp)
-target_link_libraries(icobun PRIVATE SDL3::SDL3 SDL3_image::SDL3_image spdlog::spdlog argparse::argparse)
-
 set(ICON_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png")
-set(APP_ICON_SOURCES "")
 
-if (WIN32)
-  enable_language(RC)
-
-  set(ICON_WINDOWS    "${CMAKE_CURRENT_BINARY_DIR}/icon.ico")
-  set(ICON_WINDOWS_RC "${CMAKE_CURRENT_BINARY_DIR}/datum.rc")
-
-  configure_file("${CMAKE_CURRENT_SOURCE_DIR}/assets/windows/datum.rc" "${ICON_WINDOWS_RC}" COPYONLY)
-
-  add_custom_command(
-      OUTPUT "${ICON_WINDOWS}"
-      COMMAND icobun -s "${ICON_SOURCE}" -o "ico:${ICON_WINDOWS}"
-      DEPENDS icobun "${ICON_SOURCE}"
-      COMMENT "Generating Windows icon..."
-      VERBATIM
-  )
-
-  set_source_files_properties("${ICON_WINDOWS_RC}" PROPERTIES OBJECT_DEPENDS "${ICON_WINDOWS}")
-  list(APPEND APP_ICON_SOURCES "${ICON_WINDOWS_RC}" "${ICON_WINDOWS}")
-elseif (APPLE)
-  set(ICON_MACOS "${CMAKE_CURRENT_BINARY_DIR}/icon.icns")
-
-  add_custom_command(
-      OUTPUT "${ICON_MACOS}"
-      COMMAND icobun -s "${ICON_SOURCE}" -o "icns:${ICON_MACOS}"
-      DEPENDS icobun "${ICON_SOURCE}"
-      COMMENT "Generating macOS icon..."
-      VERBATIM
-  )
-
-  set_source_files_properties("${ICON_MACOS}" PROPERTIES MACOSX_PACKAGE_LOCATION "Resources")
-  list(APPEND APP_ICON_SOURCES "${ICON_MACOS}")
-endif ()
-
-# Application
-
-add_executable(${PROJECT_NAME} MACOSX_BUNDLE
-  ${APP_ICON_SOURCES}
-
+add_executable(${PROJECT_NAME}
   src/main.cpp
   src/application.cpp
   src/components/component.cpp
@@ -145,29 +100,14 @@ target_link_libraries(${PROJECT_NAME}
     yogacore
 )
 
-if (APPLE)
-  set_target_properties(${PROJECT_NAME} PROPERTIES
-    MACOSX_BUNDLE_INFO_PLIST "${CMAKE_CURRENT_SOURCE_DIR}/assets/macos/Info.plist.in"
-  )
+include(cmake/tools.cmake)
+
+if (WIN32)
+  include(cmake/win32.cmake)
+elseif (APPLE)
+  include(cmake/macos.cmake)
+elseif (CMAKE_SYSTEM_NAME STREQUAL "Linux")
+  include(cmake/linux.cmake)
 endif ()
 
-# Unit Testing
-
-include(CTest)
-
-if (BUILD_TESTING)
-  add_subdirectory(external/googletest ${CMAKE_CURRENT_BINARY_DIR}/googletest EXCLUDE_FROM_ALL)
-
-  add_executable(${PROJECT_NAME}_tests
-      tests/test_main.cpp
-  )
-
-  target_link_libraries(${PROJECT_NAME}_tests
-    PRIVATE
-      GTest::gtest
-      spdlog::spdlog
-  )
-
-  include(GoogleTest)
-  gtest_discover_tests(${PROJECT_NAME}_tests)
-endif ()
+include(cmake/tests.cmake)
