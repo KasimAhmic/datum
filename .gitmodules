@@ -28,5 +28,5 @@
 	shallow = true
 [submodule "external/argparse"]
 	path = external/argparse
-	url = http://github.com/p-ranav/argparse
+	url = https://github.com/p-ranav/argparse
 	shallow = true
