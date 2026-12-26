@@ -1,10 +1,12 @@
 #include "operator_console.hpp"
 
+#include <string>
+
 #include <SDL3/SDL.h>
 
 #include "../components/box.hpp"
-#include "../components/button.hpp"
-#include "../components/text.hpp"
+#include "../components/dro_button.hpp"
+#include "../components/text_button.hpp"
 
 OperatorConsole::OperatorConsole(const Context& ctx)
     : Component(ctx) {
@@ -16,9 +18,14 @@ OperatorConsole::OperatorConsole(const Context& ctx)
                        .set_width_percent(100)
                        .set_height(75);
 
-  for (int i = 0; i < 8; i++) {
-    dro.emplace_child<Button>().set_flex(1).set_height_percent(100);
-  }
+  dro.emplace_child<DroButton>("X").axis_label().set_color(this->ctx_.theme.general.x_axis);
+  dro.emplace_child<DroButton>("Y").axis_label().set_color(this->ctx_.theme.general.y_axis);
+  dro.emplace_child<DroButton>("Z").axis_label().set_color(this->ctx_.theme.general.z_axis);
+  dro.emplace_child<DroButton>("A").axis_label().set_color(this->ctx_.theme.general.a_axis);
+  dro.emplace_child<DroButton>("F");
+  dro.emplace_child<DroButton>("S");
+  dro.emplace_child<DroButton>("T");
+  dro.emplace_child<DroButton>("L");
 
   Component& panels = this->emplace_child<Component>()
                           .set_display(YGDisplay::YGDisplayGrid)
@@ -56,13 +63,13 @@ OperatorConsole::OperatorConsole(const Context& ctx)
                           .set_padding(YGEdge::YGEdgeAll, 5);
 
   jog_xy.emplace_child<Component>();
-  jog_xy.emplace_child<Button>().emplace_child<Text>("Y-", this->ctx_.theme.font.dm_mono.regular.get()).set_flex(1);
+  jog_xy.emplace_child<TextButton>("Y-");
   jog_xy.emplace_child<Component>();
-  jog_xy.emplace_child<Button>();
-  jog_xy.emplace_child<Button>();
-  jog_xy.emplace_child<Button>();
+  jog_xy.emplace_child<TextButton>("X-");
+  jog_xy.emplace_child<TextButton>("{}");
+  jog_xy.emplace_child<TextButton>("X+");
   jog_xy.emplace_child<Component>();
-  jog_xy.emplace_child<Button>();
+  jog_xy.emplace_child<TextButton>("Y+");
   jog_xy.emplace_child<Component>();
 
   Component& macros = panels.emplace_child<Box>()
@@ -82,9 +89,11 @@ OperatorConsole::OperatorConsole(const Context& ctx)
                           .set_flex_grow(1)
                           .set_padding(YGEdge::YGEdgeAll, 5);
 
-  for (int i = 0; i < 5; ++i)
-    for (int j = 0; j < 2; ++j)
-      macros.emplace_child<Button>();
+  for (int i = 0; i < 5; ++i) {
+    for (int j = 0; j < 2; ++j) {
+      macros.emplace_child<TextButton>(std::to_string(i + j));
+    }
+  }
 
   Component& jog_za = panels.emplace_child<Box>().set_grid_column_start_span(2);
 }

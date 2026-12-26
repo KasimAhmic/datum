@@ -7,6 +7,11 @@ Theme::Theme()
     : general{
           .background{25, 25, 25, 255},
           .outline{85, 85, 85, 255},
+          .text{221, 221, 221, 255},
+          .x_axis{255, 0, 0, 255},
+          .y_axis{0, 255, 0, 255},
+          .z_axis{0, 0, 255, 255},
+          .a_axis{255, 255, 0, 255},
           .font_size = 16,
       },
       control{

@@ -18,6 +18,11 @@ struct Theme {
   struct General {
     SDL_Color background;
     SDL_Color outline;
+    SDL_Color text;
+    SDL_Color x_axis;
+    SDL_Color y_axis;
+    SDL_Color z_axis;
+    SDL_Color a_axis;
     std::uint32_t font_size;
   };
 

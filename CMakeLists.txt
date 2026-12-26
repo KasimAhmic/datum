@@ -119,7 +119,7 @@ endif ()
 
 # Application
 
-add_executable(${PROJECT_NAME} WIN32 MACOSX_BUNDLE
+add_executable(${PROJECT_NAME} MACOSX_BUNDLE
   ${APP_ICON_SOURCES}
 
   src/main.cpp
@@ -131,6 +131,8 @@ add_executable(${PROJECT_NAME} WIN32 MACOSX_BUNDLE
   src/components/box.cpp
   src/components/text.cpp
   src/core/theme.cpp
+  src/components/text_button.cpp
+  src/components/dro_button.cpp
 )
 
 target_link_libraries(${PROJECT_NAME}
