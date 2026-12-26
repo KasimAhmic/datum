@@ -4,15 +4,16 @@
 #include <yoga/YGNode.h>
 
 #include "sdl.hpp"
-#include "style.hpp"
 #include "views/operator_console.hpp"
 
 Application::Application()
-    : window_{make_window("Datum", 1280, 720, SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE)},
-      renderer_{make_renderer(this->window_.get())},
+    : window_{unwrap(make_window("Datum", 1280, 720, SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE))},
+      renderer_{unwrap(make_renderer(this->window_.get(), nullptr))},
+      theme_{},
       ctx_{
           .window   = this->window_.get(),
           .renderer = this->renderer_.get(),
+          .theme    = this->theme_,
       },
       root_{std::make_unique<Component>(this->ctx_)} {
   if (!SDL_SetWindowMinimumSize(this->window_.get(), 800, 600)) {
@@ -56,7 +57,7 @@ void Application::update(const double delta) {
 
   Frame frame{
       .delta  = delta,
-      .cursor = Theme::Cursor::Default.get(),
+      .cursor = this->ctx_.theme.cursor.arrow.get(),
   };
 
   this->root_->update(frame);
@@ -67,7 +68,7 @@ void Application::update(const double delta) {
 }
 
 void Application::render() {
-  SDL_SetRenderDrawColor(this->renderer_.get(), Spread(Theme::General::Background));
+  SDL_SetRenderDrawColor(this->renderer_.get(), Spread(this->ctx_.theme.general.background));
   SDL_RenderClear(this->renderer_.get());
 
   this->root_->render();

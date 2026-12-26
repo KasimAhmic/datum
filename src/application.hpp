@@ -6,6 +6,7 @@
 
 #include "components/component.hpp"
 #include "context.hpp"
+#include "core/theme.hpp"
 #include "sdl.hpp"
 
 class Application {
@@ -25,6 +26,7 @@ public:
 private:
   WindowPtr window_;
   RendererPtr renderer_;
+  Theme theme_;
   Context ctx_;
   std::unique_ptr<Component> root_;
 };

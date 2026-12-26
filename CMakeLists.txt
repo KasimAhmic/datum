@@ -129,6 +129,8 @@ add_executable(${PROJECT_NAME} WIN32 MACOSX_BUNDLE
   src/components/control.cpp
   src/views/operator_console.cpp
   src/components/box.cpp
+  src/components/text.cpp
+  src/core/theme.cpp
 )
 
 target_link_libraries(${PROJECT_NAME}

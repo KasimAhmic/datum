@@ -2,7 +2,7 @@
 
 #include <SDL3/SDL.h>
 
-#include "../style.hpp"
+#include "../core/theme.hpp"
 
 Box::Box(const Context& ctx)
     : Component(ctx) {}
@@ -10,7 +10,7 @@ Box::Box(const Context& ctx)
 void Box::render() {
   const SDL_FRect rect = this->bounds();
 
-  SDL_SetRenderDrawColor(this->ctx_.renderer, Spread(Theme::General::Outline));
+  SDL_SetRenderDrawColor(this->ctx_.renderer, Spread(this->ctx_.theme.general.outline));
   SDL_RenderRect(this->ctx_.renderer, &rect);
 
   Component::render();

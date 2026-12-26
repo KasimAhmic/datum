@@ -11,7 +11,6 @@
 #include <spdlog/spdlog.h>
 
 #include "application.hpp"
-#include "style.hpp"
 
 struct AppState {
   SdlSession sdl;
@@ -26,8 +25,6 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char** argv) {
 
   try {
     *appstate = std::make_unique<AppState>().release();
-
-    Theme::init();
   } catch (const std::exception& e) {
     spdlog::error("Failed to initialize Application: {}", e.what());
 

@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include <expected>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -13,46 +14,65 @@
 #include <SDL3_ttf/SDL_ttf.h>
 #include <spdlog/spdlog.h>
 
-#define SDL_CREATE_WRAPPER(name, type, destory)                                                                        \
-  struct name##Deleter {                                                                                               \
-    void operator()(type* ptr) const noexcept { destory(ptr); }                                                        \
-  };                                                                                                                   \
-  using name##Ptr = std::unique_ptr<type, name##Deleter>;
-
-SDL_CREATE_WRAPPER(Window, SDL_Window, SDL_DestroyWindow)
-SDL_CREATE_WRAPPER(Renderer, SDL_Renderer, SDL_DestroyRenderer)
-SDL_CREATE_WRAPPER(Cursor, SDL_Cursor, SDL_DestroyCursor)
-
-inline WindowPtr make_window(const char* title, int width, int height, SDL_WindowFlags flags) {
-  SDL_Window* window = SDL_CreateWindow(title, width, height, flags);
-
-  if (!window) {
-    throw std::runtime_error(std::string("Failed to create SDL window: ") + SDL_GetError());
+/**
+ * @brief Unwraps a std::expected, throwing an exception if it contains an error.
+ *
+ * @tparam T The type contained in the std::expected.
+ * @param result The std::expected to unwrap.
+ * @return T The contained value if present.
+ */
+template <typename T>
+T unwrap(std::expected<T, std::string>&& result) {
+  if (!result) {
+    throw std::runtime_error(result.error());
   }
 
-  return WindowPtr{window};
+  return std::move(*result);
 }
 
-inline RendererPtr make_renderer(SDL_Window* window) {
-  SDL_Renderer* renderer = SDL_CreateRenderer(window, nullptr);
-
-  if (!renderer) {
-    throw std::runtime_error(std::string("Failed to create SDL renderer: ") + SDL_GetError());
-  }
-
-  return RendererPtr{renderer};
-}
-
-inline CursorPtr make_cursor(SDL_SystemCursor name) {
-  SDL_Cursor* cursor = SDL_CreateSystemCursor(name);
-
-  if (!cursor) {
-    spdlog::error("Failed to create SDL cursor: {}", SDL_GetError());
+/**
+ * @brief Unwraps a std::expected, returning nullptr if it contains an error.
+ *
+ * @tparam T The type contained in the std::expected.
+ * @param result The std::expected to unwrap.
+ * @return T The contained value if present, or nullptr if there is an error.
+ */
+template <typename T>
+T nullable(std::expected<T, std::string>&& result) {
+  if (!result) {
     return nullptr;
   }
 
-  return CursorPtr{cursor};
+  return std::move(*result);
 }
+
+template <auto Destroy>
+struct Deleter {
+  void operator()(auto* p) const noexcept { Destroy(p); }
+};
+
+template <typename Ptr, typename Raw>
+std::expected<Ptr, std::string> wrap_resource(Raw* raw) {
+  if (!raw) {
+    return std::unexpected(std::string("Failed to create ") + typeid(Ptr).name() + ": " + SDL_GetError());
+  }
+  return Ptr{raw};
+}
+
+#define SDL_DEFINE_FACTORY(factory_name, create, destroy, Type, PtrName)                                               \
+  using PtrName = std::unique_ptr<Type, Deleter<destroy>>;                                                             \
+                                                                                                                       \
+  template <typename... Args>                                                                                          \
+  std::expected<PtrName, std::string> factory_name(Args&&... args) {                                                   \
+    Type* raw = create(std::forward<Args>(args)...);                                                                   \
+    return wrap_resource<PtrName>(raw);                                                                                \
+  }
+
+SDL_DEFINE_FACTORY(make_window, SDL_CreateWindow, SDL_DestroyWindow, SDL_Window, WindowPtr)
+SDL_DEFINE_FACTORY(make_renderer, SDL_CreateRenderer, SDL_DestroyRenderer, SDL_Renderer, RendererPtr)
+SDL_DEFINE_FACTORY(make_cursor, SDL_CreateCursor, SDL_DestroyCursor, SDL_Cursor, CursorPtr)
+SDL_DEFINE_FACTORY(make_system_cursor, SDL_CreateSystemCursor, SDL_DestroyCursor, SDL_Cursor, CursorPtr)
+SDL_DEFINE_FACTORY(make_font, TTF_OpenFont, TTF_CloseFont, TTF_Font, FontPtr)
 
 class SdlSession {
 public:

@@ -4,6 +4,7 @@
 
 #include "../components/box.hpp"
 #include "../components/button.hpp"
+#include "../components/text.hpp"
 
 OperatorConsole::OperatorConsole(const Context& ctx)
     : Component(ctx) {
@@ -55,7 +56,7 @@ OperatorConsole::OperatorConsole(const Context& ctx)
                           .set_padding(YGEdge::YGEdgeAll, 5);
 
   jog_xy.emplace_child<Component>();
-  jog_xy.emplace_child<Button>();
+  jog_xy.emplace_child<Button>().emplace_child<Text>("Y-", this->ctx_.theme.font.dm_mono.regular.get()).set_flex(1);
   jog_xy.emplace_child<Component>();
   jog_xy.emplace_child<Button>();
   jog_xy.emplace_child<Button>();
