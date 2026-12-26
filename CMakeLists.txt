@@ -81,7 +81,7 @@ add_subdirectory(external/argparse  EXCLUDE_FROM_ALL)
 add_executable(icobun build_src/icobun.cpp)
 target_link_libraries(icobun PRIVATE SDL3::SDL3 SDL3_image::SDL3_image spdlog::spdlog argparse::argparse)
 
-set(ICON_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/assets/Datum-Wood.png")
+set(ICON_SOURCE "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.png")
 set(APP_ICON_SOURCES "")
 
 if (WIN32)

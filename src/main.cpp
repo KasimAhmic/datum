@@ -21,7 +21,7 @@ struct AppState {
 SDL_AppResult SDL_AppInit(void** appstate, int argc, char** argv) {
   *appstate = nullptr;
 
-  SDL_SetAppMetadata("com.user.application", "Application", "1.0.0");
+  SDL_SetAppMetadata("com.kasimahmic.datum", "Datum", "1.0.0");
 
   try {
     *appstate = std::make_unique<AppState>().release();
