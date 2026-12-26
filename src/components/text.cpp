@@ -12,7 +12,7 @@
 Text::Text(const Context& ctx, std::string value)
     : Component(ctx),
       value_{std::move(value)},
-      font_{this->ctx_.theme.font.dm_mono.medium.get()},
+      font_{this->ctx_.theme.font.medium.get()},
       color_{this->ctx_.theme.general.text} {
   const auto& [texture, width, height] = this->make_texture();
 

@@ -10,7 +10,7 @@
 #define Spread(color) (color.r), (color.g), (color.b), (color.a)
 
 struct Theme {
-  explicit Theme();
+  explicit Theme(const std::string& base_path);
 
   Theme(const Theme&)            = delete;
   Theme& operator=(const Theme&) = delete;
@@ -61,16 +61,12 @@ struct Theme {
   };
 
   struct Font {
-    struct Definition {
-      FontPtr italic;
-      FontPtr light;
-      FontPtr light_italic;
-      FontPtr medium;
-      FontPtr medium_italic;
-      FontPtr regular;
-    };
-
-    Definition dm_mono;
+    FontPtr italic;
+    FontPtr light;
+    FontPtr light_italic;
+    FontPtr medium;
+    FontPtr medium_italic;
+    FontPtr regular;
   };
 
   General general;

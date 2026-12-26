@@ -26,7 +26,7 @@ SDL_AppResult SDL_AppInit(void** appstate, int argc, char** argv) {
   try {
     *appstate = std::make_unique<AppState>().release();
   } catch (const std::exception& e) {
-    spdlog::error("Failed to initialize Application: {}", e.what());
+    spdlog::error("Failed to initialize Datum: {}", e.what());
 
     return SDL_APP_FAILURE;
   }

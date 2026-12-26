@@ -90,6 +90,16 @@ add_executable(${PROJECT_NAME}
   src/components/dro_button.cpp
 )
 
+add_custom_target(copy_assets
+  COMMAND "${CMAKE_COMMAND}" -E copy_directory_if_different
+          "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+          "$<TARGET_FILE_DIR:${PROJECT_NAME}>/assets"
+  COMMENT "Copying assets next to the executable"
+  VERBATIM
+)
+
+add_dependencies(${PROJECT_NAME} copy_assets)
+
 target_link_libraries(${PROJECT_NAME}
   PRIVATE
     SDL3::SDL3

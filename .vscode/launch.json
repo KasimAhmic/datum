@@ -1,0 +1,28 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "CMake: Debug (Windows)",
+      "type": "cppvsdbg",
+      "request": "launch",
+      "program": "${command:cmake.getLaunchTargetPath}",
+      "cwd": "${command:cmake.getLaunchTargetDirectory}",
+      "console": "integratedTerminal",
+      "preLaunchTask": "CMake: build",
+      "linux": { "presentation": { "hidden": true } },
+      "osx": { "presentation": { "hidden": true } }
+    },
+    {
+      "name": "CMake: Debug (macOS / Linux)",
+      "type": "cppdbg",
+      "request": "launch",
+      "program": "${command:cmake.getLaunchTargetPath}",
+      "cwd": "${command:cmake.getLaunchTargetDirectory}",
+      "externalConsole": false,
+      "preLaunchTask": "CMake: build",
+      "linux": { "MIMode": "gdb" },
+      "osx": { "MIMode": "lldb" },
+      "windows": { "presentation": { "hidden": true } }
+    }
+  ]
+}

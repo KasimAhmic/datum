@@ -3,7 +3,7 @@
 #include <SDL3/SDL.h>
 #include <SDL3_ttf/SDL_ttf.h>
 
-Theme::Theme()
+Theme::Theme(const std::string& base_path)
     : general{
           .background{25, 25, 25, 255},
           .outline{85, 85, 85, 255},
@@ -49,14 +49,12 @@ Theme::Theme()
           .resize_west{nullable(make_system_cursor(SDL_SYSTEM_CURSOR_W_RESIZE))},
       },
       font{
-          .dm_mono{
-              .italic{unwrap(make_font("./assets/fonts/DM_Mono/DMMono-Italic.ttf", this->general.font_size))},
-              .light{unwrap(make_font("./assets/fonts/DM_Mono/DMMono-Light.ttf", this->general.font_size))},
-              .light_italic{
-                  unwrap(make_font("./assets/fonts/DM_Mono/DMMono-LightItalic.ttf", this->general.font_size))},
-              .medium{unwrap(make_font("./assets/fonts/DM_Mono/DMMono-Medium.ttf", this->general.font_size))},
-              .medium_italic{
-                  unwrap(make_font("./assets/fonts/DM_Mono/DMMono-MediumItalic.ttf", this->general.font_size))},
-              .regular{unwrap(make_font("./assets/fonts/DM_Mono/DMMono-Regular.ttf", this->general.font_size))},
-          },
+          .italic{unwrap(make_font((base_path + "/assets/font/DMMono-Italic.ttf").c_str(), this->general.font_size))},
+          .light{unwrap(make_font((base_path + "/assets/font/DMMono-Light.ttf").c_str(), this->general.font_size))},
+          .light_italic{
+              unwrap(make_font((base_path + "/assets/font/DMMono-LightItalic.ttf").c_str(), this->general.font_size))},
+          .medium{unwrap(make_font((base_path + "/assets/font/DMMono-Medium.ttf").c_str(), this->general.font_size))},
+          .medium_italic{
+              unwrap(make_font((base_path + "/assets/font/DMMono-MediumItalic.ttf").c_str(), this->general.font_size))},
+          .regular{unwrap(make_font((base_path + "/assets/font/DMMono-Regular.ttf").c_str(), this->general.font_size))},
       } {}

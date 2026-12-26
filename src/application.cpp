@@ -1,5 +1,6 @@
 #include "application.hpp"
 
+#include <SDL3/SDL_filesystem.h>
 #include <spdlog/spdlog.h>
 #include <yoga/YGNode.h>
 
@@ -9,7 +10,7 @@
 Application::Application()
     : window_{unwrap(make_window("Datum", 1280, 720, SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE))},
       renderer_{unwrap(make_renderer(this->window_.get(), nullptr))},
-      theme_{},
+      theme_{SDL_GetBasePath()},
       ctx_{
           .window   = this->window_.get(),
           .renderer = this->renderer_.get(),

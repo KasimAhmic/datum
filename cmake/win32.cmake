@@ -1,4 +1,6 @@
-set_target_properties(${PROJECT_NAME} PROPERTIES WIN32_EXECUTABLE ON)
+set_target_properties(${PROJECT_NAME} PROPERTIES
+  WIN32_EXECUTABLE "$<NOT:$<CONFIG:Debug>>"
+)
 
 enable_language(RC)
 
