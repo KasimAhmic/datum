@@ -8,8 +8,8 @@ DroButton::DroButton(const Context& ctx, const std::string& axis)
       local_(0.0),
       axis_text_{emplace_child<Text>(axis)},
       coords_{this->emplace_child<Component>()},
-      world_text_{this->coords_.emplace_child<Text>(std::to_string(this->world_))},
-      local_text_{this->coords_.emplace_child<Text>(std::to_string(this->local_))} {
+      world_text_{this->coords_.emplace_child<Text>(std::format("{:.3f}", this->world_))},
+      local_text_{this->coords_.emplace_child<Text>(std::format("{:.3f}", this->local_))} {
   this->set_align_items(YGAlign::YGAlignCenter)
       .set_flex(1)
       .set_flex_direction(YGFlexDirection::YGFlexDirectionRow)
