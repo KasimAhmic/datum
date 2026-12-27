@@ -10,11 +10,13 @@
 Application::Application()
     : window_{unwrap(make_window("Datum", 1280, 720, SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE))},
       renderer_{unwrap(make_renderer(this->window_.get(), nullptr))},
+      text_engine_{unwrap(make_renderer_text_engine(this->renderer_.get()))},
       theme_{SDL_GetBasePath()},
       ctx_{
-          .window   = this->window_.get(),
-          .renderer = this->renderer_.get(),
-          .theme    = this->theme_,
+          .window      = this->window_.get(),
+          .renderer    = this->renderer_.get(),
+          .text_engine = this->text_engine_.get(),
+          .theme       = this->theme_,
       },
       root_{std::make_unique<Component>(this->ctx_)} {
   if (!SDL_SetWindowMinimumSize(this->window_.get(), 800, 600)) {

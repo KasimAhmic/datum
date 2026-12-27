@@ -61,12 +61,18 @@ struct Theme {
   };
 
   struct Font {
-    FontPtr italic;
-    FontPtr light;
-    FontPtr light_italic;
-    FontPtr medium;
-    FontPtr medium_italic;
-    FontPtr regular;
+    struct Definition {
+      FontPtr italic;
+      FontPtr light;
+      FontPtr light_italic;
+      FontPtr medium;
+      FontPtr medium_italic;
+      FontPtr regular;
+    };
+
+    Definition small;
+    Definition medium;
+    Definition large;
   };
 
   General general;

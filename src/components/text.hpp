@@ -1,7 +1,6 @@
 #pragma once
 
 #include <string>
-#include <tuple>
 
 #include <SDL3_ttf/SDL_ttf.h>
 
@@ -13,13 +12,10 @@ public:
 
   void render() override;
   void set_font(TTF_Font* font);
-  void set_color(SDL_Color color) { this->color_ = color; }
+  void set_color(SDL_Color color);
 
 private:
-  std::string value_;
-  TTF_Font* font_;
-  SDL_Color color_;
-  SDL_Texture* texture_;
+  TextPtr text_;
 
-  std::tuple<SDL_Texture*, float, float> make_texture();
+  void update_size();
 };

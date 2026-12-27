@@ -9,7 +9,7 @@ class TextButton : public Button {
 public:
   explicit TextButton(const Context& ctx, const std::string& value);
 
-  [[nodiscard]] const Text& label() const { return this->label_; }
+  [[nodiscard]] Text& label() const { return this->label_; }
 
   void render() override;
 

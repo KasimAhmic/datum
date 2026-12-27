@@ -49,12 +49,28 @@ Theme::Theme(const std::string& base_path)
           .resize_west{nullable(make_system_cursor(SDL_SYSTEM_CURSOR_W_RESIZE))},
       },
       font{
-          .italic{unwrap(make_font((base_path + "/assets/font/DMMono-Italic.ttf").c_str(), this->general.font_size))},
-          .light{unwrap(make_font((base_path + "/assets/font/DMMono-Light.ttf").c_str(), this->general.font_size))},
-          .light_italic{
-              unwrap(make_font((base_path + "/assets/font/DMMono-LightItalic.ttf").c_str(), this->general.font_size))},
-          .medium{unwrap(make_font((base_path + "/assets/font/DMMono-Medium.ttf").c_str(), this->general.font_size))},
-          .medium_italic{
-              unwrap(make_font((base_path + "/assets/font/DMMono-MediumItalic.ttf").c_str(), this->general.font_size))},
-          .regular{unwrap(make_font((base_path + "/assets/font/DMMono-Regular.ttf").c_str(), this->general.font_size))},
+          .small{
+              .italic{unwrap(make_font((base_path + "assets/font/DMMono-Italic.ttf").c_str(), 16))},
+              .light{unwrap(make_font((base_path + "assets/font/DMMono-Light.ttf").c_str(), 16))},
+              .light_italic{unwrap(make_font((base_path + "assets/font/DMMono-LightItalic.ttf").c_str(), 16))},
+              .medium{unwrap(make_font((base_path + "assets/font/DMMono-Medium.ttf").c_str(), 16))},
+              .medium_italic{unwrap(make_font((base_path + "assets/font/DMMono-MediumItalic.ttf").c_str(), 16))},
+              .regular{unwrap(make_font((base_path + "assets/font/DMMono-Regular.ttf").c_str(), 16))},
+          },
+          .medium{
+              .italic{unwrap(make_font((base_path + "assets/font/DMMono-Italic.ttf").c_str(), 20))},
+              .light{unwrap(make_font((base_path + "assets/font/DMMono-Light.ttf").c_str(), 20))},
+              .light_italic{unwrap(make_font((base_path + "assets/font/DMMono-LightItalic.ttf").c_str(), 20))},
+              .medium{unwrap(make_font((base_path + "assets/font/DMMono-Medium.ttf").c_str(), 20))},
+              .medium_italic{unwrap(make_font((base_path + "assets/font/DMMono-MediumItalic.ttf").c_str(), 20))},
+              .regular{unwrap(make_font((base_path + "assets/font/DMMono-Regular.ttf").c_str(), 20))},
+          },
+          .large{
+              .italic{unwrap(make_font((base_path + "assets/font/DMMono-Italic.ttf").c_str(), 24))},
+              .light{unwrap(make_font((base_path + "assets/font/DMMono-Light.ttf").c_str(), 24))},
+              .light_italic{unwrap(make_font((base_path + "assets/font/DMMono-LightItalic.ttf").c_str(), 24))},
+              .medium{unwrap(make_font((base_path + "assets/font/DMMono-Medium.ttf").c_str(), 24))},
+              .medium_italic{unwrap(make_font((base_path + "assets/font/DMMono-MediumItalic.ttf").c_str(), 24))},
+              .regular{unwrap(make_font((base_path + "assets/font/DMMono-Regular.ttf").c_str(), 24))},
+          },
       } {}

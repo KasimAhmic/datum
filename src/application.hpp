@@ -26,6 +26,7 @@ public:
 private:
   WindowPtr window_;
   RendererPtr renderer_;
+  TextEnginePtr text_engine_;
   Theme theme_;
   Context ctx_;
   std::unique_ptr<Component> root_;

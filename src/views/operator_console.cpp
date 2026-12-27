@@ -89,11 +89,17 @@ OperatorConsole::OperatorConsole(const Context& ctx)
                           .set_flex_grow(1)
                           .set_padding(YGEdge::YGEdgeAll, 5);
 
-  for (int i = 0; i < 5; ++i) {
-    for (int j = 0; j < 2; ++j) {
-      macros.emplace_child<TextButton>(std::to_string(i + j));
-    }
-  }
+  TTF_Font* font = this->ctx_.theme.font.small.medium.get();
+
+  macros.emplace_child<TextButton>("Home").label().set_font(font);
+  macros.emplace_child<TextButton>("Z Probe").label().set_font(font);
+  macros.emplace_child<TextButton>("Clearance").label().set_font(font);
+  macros.emplace_child<TextButton>("XYZ Probe").label().set_font(font);
+  macros.emplace_child<TextButton>("Work Origin").label().set_font(font);
+  macros.emplace_child<TextButton>("Auto Level").label().set_font(font);
+  macros.emplace_child<TextButton>("Anchor A").label().set_font(font);
+  macros.emplace_child<TextButton>("Anchor B").label().set_font(font);
+  macros.emplace_child<TextButton>("Set Origin").label().set_font(font);
 
   Component& jog_za = panels.emplace_child<Box>().set_grid_column_start_span(2);
 }

@@ -72,7 +72,13 @@ SDL_DEFINE_FACTORY(make_window, SDL_CreateWindow, SDL_DestroyWindow, SDL_Window,
 SDL_DEFINE_FACTORY(make_renderer, SDL_CreateRenderer, SDL_DestroyRenderer, SDL_Renderer, RendererPtr)
 SDL_DEFINE_FACTORY(make_cursor, SDL_CreateCursor, SDL_DestroyCursor, SDL_Cursor, CursorPtr)
 SDL_DEFINE_FACTORY(make_system_cursor, SDL_CreateSystemCursor, SDL_DestroyCursor, SDL_Cursor, CursorPtr)
+SDL_DEFINE_FACTORY(make_renderer_text_engine,
+                   TTF_CreateRendererTextEngine,
+                   TTF_DestroyRendererTextEngine,
+                   TTF_TextEngine,
+                   TextEnginePtr)
 SDL_DEFINE_FACTORY(make_font, TTF_OpenFont, TTF_CloseFont, TTF_Font, FontPtr)
+SDL_DEFINE_FACTORY(make_text, TTF_CreateText, TTF_DestroyText, TTF_Text, TextPtr)
 
 class SdlSession {
 public:

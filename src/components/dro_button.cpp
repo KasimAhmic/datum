@@ -17,6 +17,8 @@ DroButton::DroButton(const Context& ctx, const std::string& axis)
       .set_justify_content(YGJustify::YGJustifySpaceBetween)
       .set_align_items(YGAlign::YGAlignCenter)
       .set_padding(YGEdge::YGEdgeAll, 10);
+
+  this->axis_label().set_font(this->ctx_.theme.font.large.medium.get());
 }
 
 void DroButton::render() { Button::render(); }
