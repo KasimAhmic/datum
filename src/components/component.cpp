@@ -32,6 +32,12 @@ void Component::handle_event(const SDL_Event& event) {
   }
 }
 
+void Component::on_pixel_density_changed() {
+  for (auto& child : this->children_) {
+    child->on_pixel_density_changed();
+  }
+}
+
 Component& Component::add_child(std::unique_ptr<Component> child) {
   child->parent_ = this;
   YGNodeInsertChild(this->node_, child->node(), YGNodeGetChildCount(this->node_));
@@ -39,7 +45,7 @@ Component& Component::add_child(std::unique_ptr<Component> child) {
   return *this;
 }
 
-SDL_FRect Component::bounds() const {
+SDL_FRect Component::logical_bounds() const {
   float x = 0;
   float y = 0;
 
@@ -54,6 +60,38 @@ SDL_FRect Component::bounds() const {
       .w = YGNodeLayoutGetWidth(this->node_),
       .h = YGNodeLayoutGetHeight(this->node_),
   };
+}
+
+SDL_FRect Component::physical_bounds() const {
+  const SDL_FRect bounds = this->logical_bounds();
+  const float density    = this->ctx_.pixel_density;
+
+  return {
+      .x = bounds.x * density,
+      .y = bounds.y * density,
+      .w = bounds.w * density,
+      .h = bounds.h * density,
+  };
+}
+
+void Component::draw_outline(const SDL_FRect& rect, SDL_Color color) const {
+  const float thickness = this->ctx_.pixel_density;
+
+  SDL_SetRenderDrawColor(this->ctx_.renderer, Spread(color));
+
+  if (rect.w <= 2 * thickness || rect.h <= 2 * thickness) {
+    SDL_RenderFillRect(this->ctx_.renderer, &rect);
+    return;
+  }
+
+  const SDL_FRect edges[] = {
+      {rect.x, rect.y, rect.w, thickness},
+      {rect.x, rect.y + rect.h - thickness, rect.w, thickness},
+      {rect.x, rect.y + thickness, thickness, rect.h - 2 * thickness},
+      {rect.x + rect.w - thickness, rect.y + thickness, thickness, rect.h - 2 * thickness},
+  };
+
+  SDL_RenderFillRects(this->ctx_.renderer, edges, SDL_arraysize(edges));
 }
 
 YGNodeRef Component::node() { return this->node_; }

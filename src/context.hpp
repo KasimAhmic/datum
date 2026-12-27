@@ -9,4 +9,5 @@ struct Context {
   SDL_Renderer* renderer;
   TTF_TextEngine* text_engine;
   const Theme& theme;
+  float pixel_density;
 };

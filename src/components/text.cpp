@@ -1,5 +1,7 @@
 #include "text.hpp"
 
+#include <cmath>
+
 #include <SDL3_ttf/SDL_ttf.h>
 #include <spdlog/spdlog.h>
 
@@ -11,7 +13,7 @@ Text::Text(const Context& ctx, std::string value)
 }
 
 void Text::render() {
-  const SDL_FRect dst = this->bounds();
+  const SDL_FRect dst = this->physical_bounds();
 
   TTF_DrawRendererText(this->text_.get(), dst.x, dst.y);
 
@@ -29,7 +31,22 @@ void Text::set_font(TTF_Font* font) {
 
 void Text::set_color(SDL_Color color) { TTF_SetTextColor(this->text_.get(), Spread(color)); }
 
+void Text::on_pixel_density_changed() {
+  this->update_size();
+
+  Component::on_pixel_density_changed();
+}
+
 void Text::update_size() {
+  const float density = this->ctx_.pixel_density;
+  const int dpi       = static_cast<int>(std::lround(72.0f * density));
+  TTF_Font* font      = TTF_GetTextFont(this->text_.get());
+
+  if (!TTF_SetFontSizeDPI(font, TTF_GetFontSize(font), dpi, dpi)) {
+    spdlog::error("Failed to set font DPI: {}", SDL_GetError());
+    return;
+  }
+
   int width{};
   int height{};
 
@@ -38,6 +55,6 @@ void Text::update_size() {
     return;
   }
 
-  this->set_width(static_cast<float>(width));
-  this->set_height(static_cast<float>(height));
+  this->set_width(width / density);
+  this->set_height(height / density);
 }

@@ -24,6 +24,7 @@ public:
   virtual void update(Frame& frame);
   virtual void render();
   virtual void handle_event(const SDL_Event& event);
+  virtual void on_pixel_density_changed();
 
   Component& add_child(std::unique_ptr<Component> child);
 
@@ -39,7 +40,8 @@ public:
     return ref;
   }
 
-  [[nodiscard]] SDL_FRect bounds() const;
+  [[nodiscard]] SDL_FRect logical_bounds() const;
+  [[nodiscard]] SDL_FRect physical_bounds() const;
 
   [[nodiscard]] YGNodeRef node();
 
@@ -240,6 +242,8 @@ public:
 protected:
   const Context& ctx_;
   const Component* parent_;
+
+  void draw_outline(const SDL_FRect& rect, SDL_Color color) const;
 
 private:
   YGNodeRef node_;

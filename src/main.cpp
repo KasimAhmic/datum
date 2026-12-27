@@ -1,4 +1,3 @@
-
 #define SDL_MAIN_USE_CALLBACKS
 
 #include <cstdint>
@@ -21,7 +20,13 @@ struct AppState {
 SDL_AppResult SDL_AppInit(void** appstate, int argc, char** argv) {
   *appstate = nullptr;
 
-  SDL_SetAppMetadata("com.kasimahmic.datum", "Datum", "1.0.0");
+  SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_NAME_STRING, "Datum");
+  SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_VERSION_STRING, "1.0.0");
+  SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_IDENTIFIER_STRING, "com.kasimahmic.datum");
+  SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_CREATOR_STRING, "Kasim Ahmic");
+  SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_COPYRIGHT_STRING, "© 2027 Kasim Ahmic");
+  SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_URL_STRING, "https://github.com/KasimAhmic/datum");
+  SDL_SetAppMetadataProperty(SDL_PROP_APP_METADATA_TYPE_STRING, "application");
 
   try {
     *appstate = std::make_unique<AppState>().release();

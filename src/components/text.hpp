@@ -13,6 +13,7 @@ public:
   void render() override;
   void set_font(TTF_Font* font);
   void set_color(SDL_Color color);
+  void on_pixel_density_changed() override;
 
 private:
   TextPtr text_;

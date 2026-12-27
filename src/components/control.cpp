@@ -10,7 +10,7 @@ Control::Control(const Context& ctx)
       pressed_{false} {}
 
 bool Control::contains(const float x, const float y) const {
-  const SDL_FRect b = this->bounds();
+  const SDL_FRect b = this->logical_bounds();
 
   return x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h;
 }

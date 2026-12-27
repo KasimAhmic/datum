@@ -1,6 +1,7 @@
 #include "application.hpp"
 
 #include <SDL3/SDL_filesystem.h>
+#include <SDL3/SDL_video.h>
 #include <spdlog/spdlog.h>
 #include <yoga/YGNode.h>
 
@@ -8,15 +9,19 @@
 #include "views/operator_console.hpp"
 
 Application::Application()
-    : window_{unwrap(make_window("Datum", 1280, 720, SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE))},
+    : window_{unwrap(make_window("Datum",
+                                 1280,
+                                 720,
+                                 SDL_WINDOW_HIDDEN | SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY))},
       renderer_{unwrap(make_renderer(this->window_.get(), nullptr))},
       text_engine_{unwrap(make_renderer_text_engine(this->renderer_.get()))},
       theme_{SDL_GetBasePath()},
       ctx_{
-          .window      = this->window_.get(),
-          .renderer    = this->renderer_.get(),
-          .text_engine = this->text_engine_.get(),
-          .theme       = this->theme_,
+          .window        = this->window_.get(),
+          .renderer      = this->renderer_.get(),
+          .text_engine   = this->text_engine_.get(),
+          .theme         = this->theme_,
+          .pixel_density = SDL_GetWindowPixelDensity(this->window_.get()),
       },
       root_{std::make_unique<Component>(this->ctx_)} {
   if (!SDL_SetWindowMinimumSize(this->window_.get(), 800, 600)) {
@@ -67,6 +72,13 @@ Application::~Application() {
 }
 
 void Application::update(const double delta) {
+  const float density = SDL_GetWindowPixelDensity(this->window_.get());
+
+  if (density > 0.0f && density != this->ctx_.pixel_density) {
+    this->ctx_.pixel_density = density;
+    this->root_->on_pixel_density_changed();
+  }
+
   int w{};
   int h{};
   SDL_GetWindowSize(this->window_.get(), &w, &h);

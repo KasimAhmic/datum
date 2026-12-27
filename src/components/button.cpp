@@ -8,8 +8,7 @@ Button::Button(const Context& ctx)
     : Control(ctx) {}
 
 void Button::render() {
-  const SDL_FRect rect  = this->bounds();
-  const bool is_hovered = this->hovered();
+  const SDL_FRect rect = this->physical_bounds();
 
   SDL_Color background{};
   SDL_Color border{};
@@ -28,8 +27,7 @@ void Button::render() {
   SDL_SetRenderDrawColor(this->ctx_.renderer, Spread(background));
   SDL_RenderFillRect(this->ctx_.renderer, &rect);
 
-  SDL_SetRenderDrawColor(this->ctx_.renderer, Spread(border));
-  SDL_RenderRect(this->ctx_.renderer, &rect);
+  this->draw_outline(rect, border);
 
   Control::render();
 }
